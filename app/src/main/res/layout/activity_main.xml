@@ -10,9 +10,10 @@
 
     <TextView
         android:id="@+id/txtTitulo"
-        android:layout_width="wrap_content"
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:text="Pronto para correr ?"
+        android:gravity="center"
         android:textColor="#FFFFFF"
         android:textSize="22sp"
         android:textStyle="bold"
@@ -43,6 +44,18 @@
             android:backgroundTint="#FF5252"
             android:layout_marginStart="12dp"/>
 
+
     </LinearLayout>
+
+
+    <Button
+        android:id="@+id/btnPerfil"
+        android:layout_width="190dp"
+        android:layout_height="55dp"
+        android:text="Meu Perfil"
+        android:textColor="#FFFFFF"
+        android:textStyle="bold"
+        android:backgroundTint="#C7B8EA"
+        android:layout_marginTop="20dp"/>
 
 </LinearLayout>
