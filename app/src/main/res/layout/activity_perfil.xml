@@ -1,11 +1,57 @@
 <?xml version="1.0" encoding="utf-8"?>
+
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
+    android:gravity="center"
+    android:background="#F8F5FF"
+    android:padding="20dp">
 
     <TextView
+        android:id="@+id/txtPerfil"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="👤 Meu Perfil"
+        android:textSize="24sp"
+        android:textStyle="bold"
+        android:textColor="#6B5FB5"
+        android:layout_marginBottom="20dp"/>
 
+    <TextView
+        android:id="@+id/txtNome"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Lana Santos"
+        android:textSize="18sp"
+        android:textStyle="bold"
+        android:textColor="#444444"
+        android:layout_marginBottom="10dp"/>
 
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Corridas concluídas: 12"
+        android:textSize="16sp"
+        android:textColor="#666666"
+        android:layout_marginBottom="6dp"/>
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Distância total: 65 km"
+        android:textSize="16sp"
+        android:textColor="#666666"
+        android:layout_marginBottom="25dp"/>
+
+    <Button
+        android:id="@+id/btnVoltar"
+        android:layout_width="160dp"
+        android:layout_height="55dp"
+        android:text="Voltar"
+        android:textColor="#FFFFFF"
+        android:textStyle="bold"
+        android:backgroundTint="#C7B8EA"/>
 
 </LinearLayout>
