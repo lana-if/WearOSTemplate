@@ -1,4 +1,5 @@
 package com.ifpr.wearostemplate.presentation
+
 import android.Manifest
 import android.content.Intent
 import android.content.pm.PackageManager
@@ -12,7 +13,6 @@ import androidx.activity.ComponentActivity
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.core.content.ContextCompat
 import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
-import com.ifpr.wearostemplate.PerfilActivity2
 import com.google.android.gms.location.FusedLocationProviderClient
 import com.google.android.gms.location.LocationCallback
 import com.google.android.gms.location.LocationRequest
@@ -128,13 +128,6 @@ class MainActivity : ComponentActivity() {
 
         setContentView(R.layout.activity_main)
 
-        val btnPerfil = findViewById<Button>(R.id.btnPerfil)
-        btnPerfil.setOnClickListener {
-            val intent = Intent(this, PerfilActivity2::class.java)
-            startActivity(intent)
-        }
-        val btnStop = findViewById<Button>(R.id.btnStop)
-
         // -----------------------------------------------------
         // COMPONENTES
         // -----------------------------------------------------
@@ -191,25 +184,6 @@ class MainActivity : ComponentActivity() {
         }
     }
 
-    private fun salvarCorrida(distanciaKm: Double, tempoSegundos:
-    Long) {
-        val database = FirebaseDatabase.getInstance()
-        val referencia = database.getReference("corridas")
-        val id = referencia.push().key ?: return
-        val data = SimpleDateFormat("dd/MM/yyyy HH:mm",
-            Locale.getDefault()).format(Date())
-        val ritmo = calcularRitmo(distanciaKm, tempoSegundos)
-        val corrida = Corrida(distanciaKm, tempoSegundos, ritmo, data)
-        referencia.child(id).setValue(corrida)
-    }
-
-    private fun calcularRitmo(distanciaKm: Double, tempoSegundos:
-    Long): String {
-        if (distanciaKm <= 0.0) return "0:00"
-        val segundosPorKm = (tempoSegundos / distanciaKm).toInt()
-        val minutos = segundosPorKm / 60
-        val segundos = segundosPorKm % 60
-        return "$minutos:"+ segundos.toString().padStart(2, '0')
     // =========================================================
     // VERIFICAR PERMISSÃO
     // =========================================================
@@ -226,7 +200,6 @@ class MainActivity : ComponentActivity() {
                 Manifest.permission.ACCESS_FINE_LOCATION
             )
         }
-
     }
 
     // =========================================================
@@ -665,7 +638,7 @@ class MainActivity : ComponentActivity() {
                 id = id,
                 distanciaKm = distanciaKm,
                 tempoSegundos = tempoSegundos,
-                ritmoMedio = ritmoMedio,
+                ritmoMedio = ritmoMedio.toString(),
                 velocidadeMedia = velocidadeMedia,
                 calorias = calorias,
                 data = System.currentTimeMillis()
@@ -721,4 +694,3 @@ class MainActivity : ComponentActivity() {
         super.onDestroy()
     }
 }
-
